@@ -12,7 +12,7 @@ function createApi(resource){
             options.body = JSON.stringify(data);
         }
 
-        let res = await fetch(API_URL + endpoint, options);
+        let res = await fetch(API_URL + endpoint);
 
         if(!res.ok){
             throw new Error("Error: " + res.status);
@@ -23,15 +23,9 @@ function createApi(resource){
 
     return {
         getAll: () => request(),
-        getById: (id) => request("/" + String(id)),
-        create: (data) => request("", "POST", {
-            ...data,
-            id: String(data.id) // 🔥 tu fix
-        }),
-        update: (id,data) => request("/" + String(id), "PUT", {
-            ...data,
-            id: String(id)
-        }),
-        delete: (id) => request("/" + String(id), "DELETE")
+        getById: (id) => request("/" + id),
+        create: (data) => request("", "POST", data),
+        update: (id,data) => request("/" + id, "PUT", data),
+        delete: (id) => request("/" + id, "DELETE")
     };
 }
